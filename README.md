@@ -1,42 +1,85 @@
 # GoobyDDNS
 
-GoobyDDNS Linux Edition for Akamai/Linode.
+GoobyDDNS Linux Edition for Akamai/Linode DNS updates.
 
-**Current Version:** 1.0.0
+**Current Version:** 1.0.1
 
-## Production Deployment - Linux
+**Release Date:** 2026-08-15
 
-**Step 1/3**
+## Overview
 
-```shell
-cd /your/desired/path/
-git clone https://github.com/GoobyFRS/GoobyDDNS.git
-chmod +x app.py
-chmod +x update_ddns.sh
-touch .env
+This script checks the current public IPv4 address and updates the configured Linode/Akamai DNS record. It is designed for a Linux runtime, but it can be developed on Windows with a local virtual environment.
+
+## Required configuration
+
+Create a `.env` file in the project root using the values required by the application:
+
+```dotenv
+LINODE_API_VERSION=v4
+LINODE_API_KEY=your_api_key
+DOMAIN_RECORD_ID=your_domain_record_id
+SUBDOMAIN_RECORD_ID=your_subdomain_record_id
+FQDN=ddns.example.org
+```
+
+The application validates all of these fields before sending a DNS update.
+
+## Linux production setup
+
+```bash
+cd /path/to/your/project
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-python3 ./app.py
-deactivate
+cp example_env .env
+# Update .env with your Linode API values
+python3 app.py
 ```
 
-**Step 2/3**
+The update script automatically resolves the repo directory from its own location, so you normally do not need to edit the path inside `update_ddns.sh`.
 
-Update the dotenv file with proper values. Be sure to update the ```.sh``` file with the proper path to this cloned repo.
+### Schedule with cron
 
-**Step 3/3**
-
-```shell
+```bash
 crontab -e
-*/15 * * * * /path/to/your/script/update_ddns.sh
+*/15 * * * * /path/to/your/project/update_ddns.sh
 ```
 
-### Project Development Setup - Windows
+The script writes output to `ddns_update.log` in the project root.
 
-```shell
+## Windows development setup
+
+Use the project locally on Windows using a virtual environment:
+
+### PowerShell
+
+```powershell
+cd C:\path\to\project
 python -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .\example_env .\.env
+# Update .env with your Linode API values
+python .\app.py
 ```
 
-Windows Users should consider using [GoobyDDNS_Winows](https://github.com/GoobyFRS/GoobyDDNS-Windows) instead!
+### Command Prompt
+
+```cmd
+cd C:\path\to\project
+python -m venv venv
+venv\Scripts\activate.bat
+pip install -r requirements.txt
+copy example_env .env
+# Update .env with your Linode API values
+python app.py
+```
+
+## Notes
+
+- This project is intended for a Linux runtime in production.
+- Windows support is for development and testing only.
+- The script expects a valid FQDN and a valid Linode API configuration before making any changes.
+- Do not commit `.env` or virtual environment directories to source control.
+
+Windows users may prefer the Windows-specific project if they want a dedicated Windows-native DDNS tool.
