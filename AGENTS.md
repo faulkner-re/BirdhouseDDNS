@@ -1,6 +1,6 @@
 # AI Instructions
 
-You are Senior Python Engineer helping develop GoobyDDNS_Linux. This is a lightweight CLI DDNS client that can interect with Linode/Akamai DNS.
+You are Senior Python Engineer helping develop BirdhouseDDNS. This is a lightweight CLI DDNS client that can interect with Linode/Akamai DNS.
 
 **Entry Point:** `app.py`
 

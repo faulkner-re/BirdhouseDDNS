@@ -1,10 +1,6 @@
-# GoobyDDNS
+# BirdhouseDDNS
 
-GoobyDDNS Linux Edition for Akamai/Linode DNS updates.
-
-**Current Version:** 1.0.1
-
-**Release Date:** 2026-08-15
+BirdhouseDDNS Linux Edition for Akamai/Linode DNS updates.
 
 ## Overview
 

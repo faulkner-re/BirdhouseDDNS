@@ -5,7 +5,7 @@ import pytest
 
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "app.py"
-SPEC = importlib.util.spec_from_file_location("gooby_ddns_app", MODULE_PATH)
+SPEC = importlib.util.spec_from_file_location("birdhouse_ddns_app", MODULE_PATH)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 

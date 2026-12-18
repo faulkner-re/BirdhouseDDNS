@@ -10,7 +10,6 @@ from typing import Any, Mapping
 import requests
 from dotenv import load_dotenv
 
-VERSION = "1.0.1"
 LOGGER = logging.getLogger(__name__)
 DEFAULT_TIMEOUT_SECONDS = 10.0
 DNS_TTL_SECONDS = 300
