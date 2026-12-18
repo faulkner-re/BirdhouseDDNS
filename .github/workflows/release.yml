@@ -21,18 +21,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Read application version
+      - name: Read release version
         id: read_version
         run: |
-          APP_VERSION=$(python - <<'PY'
-          import pathlib
-          import re
+          APP_VERSION=$(python3 - <<'PY'
+          import configparser
 
-          content = pathlib.Path('app.py').read_text(encoding='utf-8')
-          match = re.search(r'^VERSION\s*=\s*["\']([^"\']+)["\']', content, re.MULTILINE)
-          if not match:
-              raise SystemExit('VERSION not found in app.py')
-          print(match.group(1))
+          parser = configparser.ConfigParser()
+          parser.read('release.ini', encoding='utf-8')
+          print(parser.get('release', 'version'))
           PY
           )
           echo "app_version=${APP_VERSION}" >> "$GITHUB_OUTPUT"
@@ -53,12 +50,12 @@ jobs:
       - name: Package release artifact
         run: |
           mkdir -p dist
-          tar -czf "dist/GoobyDDNS_Linux-${{ steps.read_version.outputs.app_version }}.tar.gz" .
+          tar -czf "dist/BirdhouseDDNS-${{ steps.read_version.outputs.app_version }}.tar.gz" .
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GoobyDDNS_Linux-${{ steps.read_version.outputs.app_version }}
+          name: BirdhouseDDNS-${{ steps.read_version.outputs.app_version }}
           path: dist/
 
   release:
@@ -74,7 +71,7 @@ jobs:
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
-          name: GoobyDDNS_Linux-${{ needs.validate.outputs.app_version }}
+          name: BirdhouseDDNS-${{ needs.validate.outputs.app_version }}
           path: dist/
 
       - name: Create GitHub release

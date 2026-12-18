@@ -1,11 +1,13 @@
 # CHANGELOG
 
-## 1.0.1 - 2026-08-15
+## Unreleased
+
+- Rebranded from GoobyDDNS to BirdhouseDDNS
+- Moved version and release date out of the app, README, and CHANGELOG into `release.ini`
+
+## Previous releases
 
 - AI assisted quality audit
 - Added CodeQL
 - Added unit tests
-
-## 1.0.0
-
 - Basic functions work
