@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Changed the license from the Unlicense to MIT with the Commons Clause
 - Rebranded from GoobyDDNS to BirdhouseDDNS
 - Moved version and release date out of the app, README, and CHANGELOG into `release.ini`
 - Updated all pinned dependencies in `requirements.txt` to their latest versions
