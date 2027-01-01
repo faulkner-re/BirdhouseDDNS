@@ -79,3 +79,9 @@ python app.py
 - Do not commit `.env` or virtual environment directories to source control.
 
 Windows users may prefer the Windows-specific project if they want a dedicated Windows-native DDNS tool.
+
+## License
+
+BirdhouseDDNS is source-available under the [MIT License with the Commons Clause](LICENSE). You may use it to update your own DNS records, change it, and share it for free. You may not sell it, or charge others for hosting or supporting it.
+
+Versions released before this change were under the Unlicense, and stay that way.
